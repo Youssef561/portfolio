@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Khaled — Laravel / Backend Developer</title>
+<meta name="description" content="Youssef Khaled, Laravel and backend developer in Cairo, Egypt. REST APIs, multi-store e-commerce, JWT APIs. Open to junior roles in Egypt and remote.">
+<style>
+  :root{
+    --ink:#14171a;
+    --muted:#5a6470;
+    --rule:#e4e7ea;
+    --bg:#ffffff;
+    --soft:#f7f8f8;
+    --accent:#0d6b5c;
+    --accent-soft:#eef5f3;
+    --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:saturate(180%) blur(8px);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  nav .brand{font-weight:700;font-size:14px;letter-spacing:-.01em}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease}
+  nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
+  /* hero */
+  header.hero{padding:72px 0 56px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 18px}
+  h1{
+    font-size:clamp(2.1rem,7vw,3.5rem);
+    line-height:1.05;letter-spacing:-.032em;
+    margin:0 0 14px;font-weight:700;
+  }
+  .role{font-size:clamp(1rem,2.6vw,1.15rem);font-weight:600;margin:0 0 18px;color:var(--ink)}
+  .role span{color:var(--accent)}
+  .lead{font-size:clamp(1rem,2.5vw,1.09rem);color:var(--muted);margin:0;max-width:58ch}
+  .contact{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font-size:14px}
+  .contact a,.contact span{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px}
+  .contact a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  .contact .plain{border-bottom-style:dotted;color:var(--muted)}
+
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--rule)}
+  h2{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin:0 0 26px;
+  }
+  .about p{font-size:clamp(1rem,2.6vw,1.09rem);margin:0;max-width:66ch}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:196px 1fr;gap:4px 26px;padding:0 0 26px}
+  .job:last-child{padding-bottom:0}
+  .when{font-size:13px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+    .job h3{margin:0;font-size:1.02rem;font-weight:650;letter-spacing:-.01em}
+  .job .org{font-size:14px;color:var(--muted);margin:2px 0 8px}
+  .job p{margin:0;font-size:15px;color:var(--ink)}
+  .job ul{margin:0;padding-left:18px}
+  .job li{font-size:15px;margin-bottom:4px}
+  .note{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    border:1px solid var(--rule);border-radius:12px;padding:22px;
+    background:var(--bg);
+    transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  }
+  .card:hover{border-color:#c9d2d0;box-shadow:0 6px 20px rgba(20,23,26,.06);transform:translateY(-2px)}
+  .card h3{margin:0 0 4px;font-size:1.05rem;font-weight:650;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .card .url{font-size:12.5px;color:var(--accent);font-weight:500}
+  .card .url:hover{text-decoration:underline}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+  .stack li{
+    list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;letter-spacing:.02em;color:var(--muted);
+    background:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;
+  }
+  .card ul.points{margin:0;padding-left:17px}
+  .card ul.points li{font-size:14px;margin-bottom:6px;color:var(--ink)}
+  .card ul.points li:last-child{margin-bottom:0}
+  .stack{list-style:none;padding:0}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:196px 1fr;gap:14px 26px;margin:0}
+  .skills dt{font-size:13px;color:var(--muted);padding-top:2px}
+  .skills dd{margin:0;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 16px}
+  .skills dd span{display:inline-block}
+
+  /* contact */
+  .contact-block p{margin:0 0 16px;color:var(--muted);max-width:60ch}
+  .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .btn{
+    display:inline-block;font-size:14px;padding:9px 16px;border-radius:8px;
+    border:1px solid var(--rule);background:var(--bg);
+    transition:border-color .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .print-contact{display:none}
+  footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media screen and (max-width:800px){
+    .grid{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:2px}
+    .when{padding-top:0;margin-bottom:4px}
+    .skills{grid-template-columns:1fr;gap:6px}
+    .skills dt{margin-top:10px}
+    nav ul{gap:14px}
+    nav a{font-size:11px;letter-spacing:.06em}
+    header.hero{padding:48px 0 40px}
+    section{padding:36px 0}
+  }
+  @media screen and (max-width:430px){
+    nav .brand{display:none}
+    nav .wrap{justify-content:center;height:auto;min-height:50px;padding:9px 14px}
+    nav ul{gap:12px;flex-wrap:nowrap;justify-content:center}
+    nav a{font-size:10.5px;letter-spacing:.05em}
+    .wrap{padding:0 18px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+    .card:hover{transform:none}
+  }
+
+  /* print */
+  @page{size:A4;margin:12mm 14mm 12mm}
+  @media print{
+    nav{display:none !important}
+    body{
+      display:flex;flex-direction:column;
+      font-size:10pt;line-height:1.42;color:#000;background:#fff;
+    }
+    header.hero{order:1}
+    #about{order:2}
+    #experience{order:3}
+    #education{order:4}
+    #skills{order:5}
+    #projects{order:6}
+    #contact{order:7}
+    footer{display:none !important}
+    .wrap{max-width:none;padding:0}
+    header.hero{padding:0 0 9pt}
+    h1{font-size:23pt;margin-bottom:3pt}
+    .eyebrow{color:#000;font-size:8pt;margin-bottom:5pt}
+    .role{font-size:11pt;margin-bottom:5pt;color:#000}
+    .role span{color:#000}
+    .lead{font-size:9.5pt;color:#000;max-width:none}
+    .contact{font-size:9pt;margin-top:7pt;gap:3pt 12pt}
+    .contact a,.contact span{color:#000;border-bottom:none;padding-bottom:0}
+    .contact .plain{color:#000;border:none}
+    section{padding:10pt 0;border-top:1px solid #b9b9b9}
+    h2{font-size:8pt;color:#000;margin-bottom:7pt}
+    .about p{font-size:9.5pt;max-width:none}
+    .job{grid-template-columns:132pt 1fr;gap:0 12pt;padding-bottom:7pt;break-inside:avoid}
+    .when{font-size:8.5pt;color:#000}
+    .job h3{font-size:10pt}
+    .job .org{font-size:9pt;color:#000;margin:1pt 0 2pt}
+    .job p,.job li{font-size:9pt}
+    .note{font-size:8.5pt;color:#000}
+    #projects h2{break-after:avoid;page-break-after:avoid}
+    .grid{grid-template-columns:1fr 1fr;gap:10pt;break-inside:auto}
+    .card{border:1px solid #b9b9b9;border-radius:5pt;padding:11pt;break-inside:avoid;box-shadow:none;transform:none}
+    .card:hover{box-shadow:none;transform:none;border-color:#b9b9b9}
+    .card h3{font-size:10pt;gap:4pt}
+    .card .url{font-size:7.5pt;color:#000;word-break:break-all}
+    .stack{margin:5pt 0 7pt;gap:3pt}
+    .stack li{font-size:7.5pt;color:#000;background:none;border:1px solid #b9b9b9;padding:0 4pt}
+    .card ul.points{padding-left:10pt}
+    .card ul.points li{font-size:8.8pt;margin-bottom:3pt}
+    .skills{grid-template-columns:120pt 1fr;gap:3pt 12pt}
+    .skills dt,.skills dd{font-size:9pt;color:#000}
+    .skills dd{gap:2pt 12pt}
+    .contact-block p{font-size:9pt;color:#000}
+    .links{display:none}
+    .print-contact{display:block;font-size:9pt;margin:0}
+    .btn{border:1px solid #b9b9b9;padding:4pt 9pt;font-size:9pt;color:#000;background:none}
+    .btn.primary{background:none;color:#000;border-color:#b9b9b9}
+    a{text-decoration:none;color:#000}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Youssef Khaled</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cairo, Egypt · Open to remote</p>
+    <h1>Youssef Khaled</h1>
+    <p class="role">Laravel / Backend Developer</p>
+    <p class="lead">I build Laravel backends and REST APIs: multi-store e-commerce, JWT-secured APIs and admin dashboards. Looking for a junior backend role in Egypt or remote.</p>
+    <div class="contact">
+      <a href="mailto:usifk05@gmail.com">usifk05@gmail.com</a>
+      <a href="tel:+201067842611">+20 106 784 2611</a>
+      <a href="https://github.com/Youssef561" target="_blank" rel="noopener">github.com/Youssef561</a>
+      <span class="plain">LinkedIn: Youssef_Khaled</span>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>Backend developer working in PHP and Laravel. I write APIs and full-stack applications with a structure I can explain line by line: repositories and services, form requests and policies, events, queues and database transactions. I have shipped product work at a software company and built my own projects from the database up.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="when">Jul 2025 – Feb 2026</div>
+      <div>
+        <h3>Full-Stack Developer (Laravel)</h3>
+        <p class="org">Solid Technology</p>
+        <p>Full-stack Laravel development on company products, including the Umrah app and Sahlat.</p>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">First place</div>
+      <div>
+        <h3>Software Engineering Hackathon</h3>
+        <p class="org">ODC &amp; Creativa</p>
+        <p>Won first place. The hackathon was supported by a grant from the Ministry of Communications with Orange Digital Center.</p>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Oct 2022 – May 2023</div>
+      <div>
+        <h3>Web Developer, Technical Team Member</h3>
+        <p class="org">GDSC Benha University</p>
+        <p>Web development work with the Google Developer Student Clubs technical team at Benha University.</p>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Feb 2021 – Oct 2021</div>
+      <div>
+        <h3>Back-End, Core Team</h3>
+        <p class="org">IEEE Benha</p>
+        <p>Back-end work as a member of the IEEE Benha student branch core team.</p>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">4 months + 1 month training</div>
+      <div>
+        <h3>Full Stack Course</h3>
+        <p class="org">Bravo Company</p>
+        <p>Laravel and React.js, followed by one month of training.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="job">
+      <div class="when">Benha University</div>
+      <div>
+        <h3>Bachelor of Computers and Artificial Intelligence</h3>
+        <p class="org">Department of Information Systems</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Store <a class="url" href="https://github.com/Youssef561/Store" target="_blank" rel="noopener">github.com/Youssef561/Store</a></h3>
+        <ul class="stack"><li>Laravel 12</li><li>MySQL</li><li>Events</li><li>Queues</li></ul>
+        <ul class="points">
+          <li>Multi-store e-commerce catalogue, with each store's products scoped by an Eloquent global scope.</li>
+          <li>Cart kept behind a <code>CartRepository</code> interface with a <code>Cart</code> facade, and cookie-scoped carts so guests can add items before logging in.</li>
+          <li>Checkout runs in a DB transaction that creates one order per store and rolls back on failure; an <code>OrderCreated</code> event triggers listeners that deduct stock, empty the cart and notify over mail, database and broadcast channels.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Posts <a class="url" href="https://github.com/Youssef561/Posts" target="_blank" rel="noopener">github.com/Youssef561/Posts</a></h3>
+        <ul class="stack"><li>Laravel 12</li><li>JWT</li><li>REST API</li></ul>
+        <ul class="points">
+          <li>Post CRUD REST API with JWT authentication: register, login, refresh, logout and current user.</li>
+          <li>FormRequests for validation, a policy for post authorisation, and an admin/user role split.</li>
+          <li>Service and repository layers keep controllers thin, with API resources shaping the JSON output.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Blog <a class="url" href="https://github.com/Youssef561/Blog" target="_blank" rel="noopener">github.com/Youssef561/Blog</a></h3>
+        <ul class="stack"><li>Laravel 11</li><li>REST API</li><li>JWT</li></ul>
+        <ul class="points">
+          <li>REST API for posts, comments and likes, with JWT-protected routes.</li>
+          <li>Every response goes through one <code>ApiResponseTrait</code>, so clients always get the same data / message / status JSON envelope.</li>
+          <li>API resources control what each post payload exposes.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>HAYAH</h3>
+        <ul class="stack"><li>Laravel</li><li>Vue.js</li><li>MySQL</li><li>AJAX</li></ul>
+        <ul class="points">
+          <li>Hospital management system for mothers through pregnancy and a child's first year.</li>
+          <li>Patient management and appointment scheduling.</li>
+          <li>Specialised healthcare services, with Vue.js and AJAX on the front end.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Umrah App &amp; Sahlat</h3>
+        <ul class="stack"><li>Laravel</li><li>REST API</li><li>Admin panel</li></ul>
+        <ul class="points">
+          <li>I built the admin dashboard: products, orders, payments, coupons, performers, time slots, holidays, users and site content.</li>
+          <li>I built the REST API the mobile app runs on: OTP sign-in and token auth, products, cart and checkout, a Tap payment integration, and FCM push notifications.</li>
+          <li>Sahlat: I built the client and file management dashboard screens, covering client records, folders, a sales graph and account pages.</li>
+          <li>Sahlat mobile API: I built the REST API behind its mobile app.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Backend</dt>
+      <dd><span>PHP</span><span>Laravel</span><span>MySQL</span><span>REST APIs</span><span>OOP &amp; SOLID</span><span>Eloquent</span><span>Queues &amp; events</span></dd>
+      <dt>Frontend</dt>
+      <dd><span>Vue.js</span><span>JavaScript</span><span>HTML/CSS</span></dd>
+      <dt>Tools</dt>
+      <dd><span>Git &amp; GitHub</span><span>Postman</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="contact-block">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Available for junior Laravel and backend roles in Cairo, elsewhere in Egypt, or remote. Email is the fastest way to reach me.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:usifk05@gmail.com">usifk05@gmail.com</a>
+      <a class="btn" href="tel:+201067842611">+20 106 784 2611</a>
+      <a class="btn" href="https://github.com/Youssef561" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="print-contact">usifk05@gmail.com · +20 106 784 2611<br>github.com/Youssef561 · LinkedIn: Youssef_Khaled</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Youssef Khaled · Cairo, Egypt</span>
+    <span>Laravel / Backend Developer</span>
+  </div>
+</footer>
+
+</body>
+</html>
